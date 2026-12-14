@@ -4,10 +4,10 @@ window.REGION = {
   sub: '· CHARLOTTE · NORTH CAROLINA · 2026 EDITION ·',
   credit: '© South End Map · 2026 · leisurelymaps.com',
   interactiveCredit: 'Click any marker · Pan &amp; zoom to explore · leisurelymaps.com',
-  center: [35.212, -80.860],
+  center: [35.2142, -80.8607],
   zoom: 16, tileUrl: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', tileAttrib: '© OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France',
   printZoom: 15.5,
-  printCenter: [35.208, -80.860],
+  printCenter: [35.2142, -80.8607],
 
   palette: {
     '--ink':          '#0E1E2A',
