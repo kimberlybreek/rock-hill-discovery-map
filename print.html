@@ -632,8 +632,8 @@ document.write('<script src="regions/' + regionId + '.js"><\/script>');
     boxZoom: false, keyboard: false, tap: false, zoomSnap: 0,
   }).setView(R.printCenter || R.center, R.printZoom || R.zoom);
 
-  const tileUrl = R.tileUrl || 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-  const tileAttrib = R.tileAttrib || '© OpenStreetMap contributors © CARTO';
+  const tileUrl = R.tileUrl || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const tileAttrib = R.tileAttrib || '© OpenStreetMap contributors';
   const tileOpts = { maxZoom: 18, attribution: tileAttrib };
   L.tileLayer(tileUrl, tileOpts).addTo(map);
 
