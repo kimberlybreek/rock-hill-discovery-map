@@ -245,7 +245,7 @@ window.REGION = {
       img:'https://lilbelle.com/cdn/shop/files/lilbelle_logo_2_810b3a41-a47f-412c-be55-6943e62e33e2.jpg', logoOnly:true, logoScale:'75%',
       tags:['local'] },
 
-    { lat:35.2108, lon:-80.8598, n:26, cat:'arts',
+    { lat:35.2171, lon:-80.8568, n:27, cat:'arts', name:'Arrichion', short:'Hot yoga · strength · Norwegian sauna · cold plunge', desc:'A hot yoga and strength studio tucked down a quiet South End side street, with a Norwegian sauna and private cold plunge tubs for contrast therapy, open to members and non-members.', meta:'125 Winona St · South End · arrichion.com', img:'https://images.squarespace-cdn.com/content/v1/5b3a944b12b13f8ad02de632/df423e72-cd6e-468d-83e4-c67d893b9a6f/IMG_0893.jpg?format=1000w', tags:['local'] },    { lat:35.2108, lon:-80.8598, n:26, cat:'arts',
       name:'Paper Skyscraper',
       short:'Indie gift shop · books · local goods · 35+ years',
       desc:'A beloved Charlotte institution for over 35 years — quirky gifts, books, stationery, home goods, and locally made products that perfectly capture the spirit of the city.',
