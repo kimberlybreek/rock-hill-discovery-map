@@ -195,7 +195,7 @@ window.REGION = {
       short:'Indoor cycling · high-energy · music',
       desc:'Premium indoor cycling studio with performance tracking, energetic instructors, and a party-like atmosphere. One of South End\'s most popular fitness studios.',
       meta:'1432 S Tryon St · South End · cyclebar.com',
-      img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/10/9c/0f/patio.jpg?w=900&h=500&s=1' },
+      img:'https://www.cyclebar.com/hubfs/2024%20-%20CB%20Website%20Resized%20Images/cyclebar-classic.webp' },
 
     { lat:35.2145, lon:-80.8615, n:20, cat:'outdoor',
       name:'South End Farmers Market',
