@@ -608,7 +608,7 @@ document.write('<script src="regions/' + regionId + '.js"><\/script>');
         <span class="tag-legend-item">⭐ Local fave</span>
         <span class="tag-legend-item">🐾 Dog-friendly</span>
         <span class="tag-legend-item">🌿 Scenic</span>
-        <span class="tag-legend-item">$ Inexpensive &nbsp; $$ Moderate &nbsp; $$$ Upscale</span>
+        ${R.places.some(p => p.price) ? '<span class="tag-legend-item">$ Inexpensive &nbsp; $$ Moderate &nbsp; $$$ Upscale</span>' : ''}
       </div>
       <div class="bottom-strip">
         <div class="footer-qr">
