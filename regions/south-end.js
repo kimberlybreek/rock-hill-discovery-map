@@ -190,13 +190,6 @@ window.REGION = {
       img:'https://hiwirebrewing.com/wp-content/uploads/2025/07/CharlotteTaproom_Javi_20231013_7106-1030x1030.jpg',
       price:'$$', tags:['outdoor','local'] },
 
-    { lat:35.2170, lon:-80.8610, n:19, cat:'arts',
-      name:'CycleBar South End',
-      short:'Indoor cycling · high-energy · music',
-      desc:'Premium indoor cycling studio with performance tracking, energetic instructors, and a party-like atmosphere. One of South End\'s most popular fitness studios.',
-      meta:'1432 S Tryon St · South End · cyclebar.com',
-      img:'https://www.cyclebar.com/hubfs/2024%20-%20CB%20Website%20Resized%20Images/cyclebar-classic.webp' },
-
     { lat:35.2145, lon:-80.8615, n:20, cat:'outdoor',
       name:'South End Farmers Market',
       short:'Saturday market · local produce · artisans',
@@ -245,7 +238,7 @@ window.REGION = {
       img:'https://lilbelle.com/cdn/shop/files/lilbelle_logo_2_810b3a41-a47f-412c-be55-6943e62e33e2.jpg', logoOnly:true, logoScale:'75%',
       tags:['local'] },
 
-    { lat:35.2171, lon:-80.8568, n:27, cat:'arts', name:'Arrichion', short:'Hot yoga · strength · Norwegian sauna · cold plunge', desc:'A hot yoga and strength studio tucked down a quiet South End side street, with a Norwegian sauna and private cold plunge tubs for contrast therapy, open to members and non-members.', meta:'125 Winona St · South End · arrichion.com', img:'https://images.squarespace-cdn.com/content/v1/5b3a944b12b13f8ad02de632/df423e72-cd6e-468d-83e4-c67d893b9a6f/IMG_0893.jpg?format=1000w', tags:['local'] },    { lat:35.2108, lon:-80.8598, n:26, cat:'arts',
+    { lat:35.2171, lon:-80.8568, n:19, cat:'arts', name:'Arrichion', short:'Hot yoga · strength · Norwegian sauna · cold plunge', desc:'A hot yoga and strength studio tucked down a quiet South End side street, with a Norwegian sauna and private cold plunge tubs for contrast therapy, open to members and non-members.', meta:'125 Winona St · South End · arrichion.com', img:'https://images.squarespace-cdn.com/content/v1/5b3a944b12b13f8ad02de632/df423e72-cd6e-468d-83e4-c67d893b9a6f/IMG_0893.jpg?format=1000w', tags:['local'] },    { lat:35.2108, lon:-80.8598, n:26, cat:'arts',
       name:'Paper Skyscraper',
       short:'Indie gift shop · books · local goods · 35+ years',
       desc:'A beloved Charlotte institution for over 35 years — quirky gifts, books, stationery, home goods, and locally made products that perfectly capture the spirit of the city.',
