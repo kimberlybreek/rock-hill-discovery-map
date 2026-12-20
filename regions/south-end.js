@@ -175,12 +175,7 @@ window.REGION = {
       img:'https://goodyeararts.com/wp-content/uploads/2025/06/JULY_AUGUST_INSTALL-26-1-1024x683.jpg',
       tags:['local'] },
 
-    { lat:35.2175, lon:-80.8597, n:17, cat:'arts',
-      name:'CorePower Yoga South End',
-      short:'Hot yoga · sculpt · all levels',
-      desc:'Nationally loved hot yoga and sculpt classes in a sleek South End studio. Whether you\'re a first-timer or daily practitioner, CorePower brings great energy and consistency.',
-      meta:'1500 S Tryon St · South End · corepoweryoga.com',
-      img:'https://www.honolulumagazine.com/wp-content/uploads/data-import/ed1435dc/corepower-yoga-ward-honolulu-class-exercise.jpg' },
+    { lat:35.2094, lon:-80.8678, n:17, cat:'arts', name:'Inner Peaks Climbing', short:'Indoor rock climbing · bouldering · all levels', desc:'South End indoor climbing gym with towering walls, a big bouldering area, top-rope and lead routes, plus yoga and a fitness center. Day passes and gear rentals make it easy to try for the first time.', meta:'2220 S Tryon St · South End · innerpeaks.com', img:'https://d2j8c2rj2f9b78.cloudfront.net/uploads/poster-images/inner-peaks-southend.jpg' },
 
     { lat:35.2220, lon:-80.8570, n:18, cat:'coffee',
       name:'Hi-Wire Brewing South End',
@@ -281,7 +276,7 @@ window.REGION = {
       { head: '🍽 Eat &amp; Drink', cls: 'eat', nums: [6, 7, 8, 9, 10] },
     ],
     mapBelow: [
-      { head: '🌿 Outdoors', cls: 'do', nums: [14, 15] },
+      { head: '🌿 Outdoors', cls: 'do', nums: [14, 15, 28, 29] },
     ],
     bottom: [
       { head: '🍺 Brew &amp; Bar', cls: 'coffee', nums: [1, 2, 3, 4, 5] },
