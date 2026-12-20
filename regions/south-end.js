@@ -167,7 +167,7 @@ window.REGION = {
       tags:['scenic','dogs'] },
 
     /* ── ARTS & WELLNESS ── */
-    { lat:35.2135, lon:-80.8598, n:16, cat:'arts',
+    { lat:35.1913, lon:-80.8442, n:28, cat:'outdoor', name:'Freedom Park', short:'98-acre park · 7-acre lake · trails · playgrounds', desc:'A beloved 98-acre park between Dilworth and Myers Park, centered on a 7-acre lake with a fountain. Stroll the lakeside paths, picnic under the trees, or hop on the Little Sugar Creek Greenway that runs right through it.', meta:'1900 East Blvd · Dilworth · Mecklenburg County Parks', img:'https://upload.wikimedia.org/wikipedia/commons/0/0a/Freedom_Park%2C_Charlotte_-_panoramio.jpg', tags:['scenic','dogs'] },    { lat:35.2135, lon:-80.8598, n:16, cat:'arts',
       name:'Goodyear Arts',
       short:'Artist collective · gallery · events',
       desc:'A thriving creative collective housed in a former warehouse — rotating gallery exhibitions, live performances, and studio residencies showcasing Charlotte\'s most exciting emerging artists.',
