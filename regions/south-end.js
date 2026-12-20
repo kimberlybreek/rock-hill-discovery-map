@@ -207,12 +207,7 @@ window.REGION = {
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/4f/d3/11/bar-and-bartender.jpg?w=900&h=500&s=1',
       price:'$$', tags:['date','scenic','local'] },
 
-    { lat:35.2132, lon:-80.8612, n:22, cat:'arts',
-      name:'west elm',
-      short:'Modern home design · furniture · décor',
-      desc:'West Elm\'s stunning 11,000 sq ft flagship at Atherton Mill — beautifully curated modern furniture, home décor, and accessories, plus free in-store interior design services from their Design Crew.',
-      meta:'2140 South Blvd · Atherton Mill · westelm.com',
-      img:'https://img.ctykit.com/cdn/nc-charlotte-south-end/images/tr:w-1800/101055144_1332726980254950_2684389438516990661_n.jpg' },
+    { lat:35.2407, lon:-80.8144, n:22, cat:'arts', name:'Splatter Charlotte', short:'Splatter painting · date night · group fun', desc:'A one-hour DIY splatter painting studio where you grab paint, tools and a 30 x 40 canvas and let loose. No art experience needed, just a messy, joyful date night or group outing. Reservations required.', meta:'2315 N Davidson St · Optimist Park · splattercharlotte.com', img:'https://d2j8c2rj2f9b78.cloudfront.net/uploads/poster-images/2023-02-02_13-35-02.jpg' },
 
     { lat:35.2142, lon:-80.8618, n:23, cat:'arts',
       name:'Savory Spice Shop',
