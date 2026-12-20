@@ -163,7 +163,7 @@ window.REGION = {
       short:'Urban trail · creekside · serene',
       desc:'A peaceful creekside urban trail weaving through South End — ideal for a morning run or bike ride away from the bustle. Connects to a broader greenway network across Charlotte.',
       meta:'S Tryon St trailhead · South End · charlottenc.gov',
-      img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/c1/53/88/little-sugar-creek-greenway.jpg?w=900&h=500&s=1',
+      img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Little_Sugar_Creek_Greenway_Urban_District_Section_bridge_over_Little_Sugar_Creek_Early_March_2025.jpg/960px-Little_Sugar_Creek_Greenway_Urban_District_Section_bridge_over_Little_Sugar_Creek_Early_March_2025.jpg',
       tags:['scenic','dogs'] },
 
     /* ── ARTS & WELLNESS ── */
