@@ -517,7 +517,7 @@ document.write('<script src="regions/' + regionId + '.js"><\/script>');
     markerMap[pl.n] = { marker, pl, col };
   });
 
-  /* Street labels */
+  window.__slMap = map; window.__slMarkers = markerMap; /* Street labels */
   (R.streetLabels || []).forEach(({ lat, lon, name, rotate = 0 }) => {
     const html = `<div class="street-label" style="transform:rotate(${rotate}deg)">${name}</div>`;
     const icon = L.divIcon({ html, className: '', iconAnchor: [0, 0] });
@@ -699,5 +699,5 @@ document.write('<script src="regions/' + regionId + '.js"><\/script>');
 
 })();
 </script>
-</body>
+<script src="labels.js"></script></body>
 </html>
