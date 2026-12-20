@@ -5,7 +5,7 @@ window.REGION = {
   credit: '© South End Map · 2027 · leisurelymaps.com',
   interactiveCredit: 'Click any marker · Pan &amp; zoom to explore · leisurelymaps.com',
   center: [35.2142, -80.8607],
-  smartLabels: true, zoom: 16, tileUrl: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', tileAttrib: '© OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France',
+  smartLabels: true, printLabels: true, zoom: 16, tileUrl: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', tileAttrib: '© OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France',
   printZoom: 15.5,
   printCenter: [35.2142, -80.8607],
 
