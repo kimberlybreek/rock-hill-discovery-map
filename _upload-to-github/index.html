@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leisurely Maps — Discover Your City</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Beautiful discovery maps for neighborhoods around the world. Interactive and print-ready editions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --frame:      #2C6E7A;
+    --frame-deep: #1E5260;
+    --accent:     #C4883A;
+    --accent-lt:  #DBA96A;
+    --parch:      #FFFFFF;
+    --parch-dark: #F4F0EA;
+    --white:      #FFFFFF;
+    --ink:        #1A2A34;
+    --muted:      #7A8E96;
+    --border:     #E2D9CC;
+    --border-lt:  #F0EBE3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--parch);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(30,58,74,0.97);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(196,136,58,0.25);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 17px; font-weight: 600; color: var(--white);
+    text-decoration: none; letter-spacing: 3px; text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--accent-lt); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
+    text-decoration: none; transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .btn-contact {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--frame); background: var(--accent-lt);
+    border: none; padding: 9px 22px; border-radius: 4px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .btn-contact:hover { background: var(--accent); color: var(--white); }
+
+  /* ── CONTACT MODAL ── */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(20,36,46,0.6); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--parch); border-radius: 8px;
+    padding: 40px 44px; max-width: 380px; width: 90%;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 500; color: var(--ink); margin-bottom: 6px;
+  }
+  .modal .modal-sub {
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 28px;
+  }
+  .modal-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 18px;
+  }
+  .modal-icon {
+    width: 40px; height: 40px; border-radius: 6px;
+    background: var(--parch-dark); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; font-size: 17px;
+  }
+  .modal-row a {
+    font-size: 15px; font-weight: 500; color: var(--frame);
+    text-decoration: none;
+  }
+  .modal-row a:hover { color: var(--accent); }
+  .modal-close {
+    position: absolute; top: 14px; right: 16px;
+    background: none; border: none; font-size: 20px;
+    color: var(--muted); cursor: pointer; line-height: 1;
+    padding: 4px 8px; border-radius: 4px;
+  }
+  .modal-close:hover { background: var(--parch-dark); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero-wrap {
+    background: linear-gradient(160deg, #3A8A98 0%, #2C6E7A 55%, #1E5260 100%);
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid rgba(196,136,58,0.2);
+  }
+  .hero-wrap::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,136,58,0.08) 0%, transparent 70%);
+    top: -200px; right: -150px;
+    pointer-events: none;
+  }
+  .hero-wrap::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--parch));
+    pointer-events: none;
+  }
+  .hero {
+    max-width: 860px; margin: 0 auto;
+    padding: 116px 40px 120px;
+    text-align: center; position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--accent-lt);
+    margin-bottom: 32px; opacity: 0.9;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: ''; display: block;
+    width: 36px; height: 1px; background: var(--accent-lt); opacity: 0.5;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 92px); font-weight: 400;
+    line-height: 1.05; color: var(--white);
+    margin-bottom: 28px; letter-spacing: -0.5px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-lt); font-weight: 300; }
+  .hero p {
+    font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.65);
+    line-height: 1.85; max-width: 500px; margin: 0 auto 52px;
+    letter-spacing: 0.2px;
+  }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    background: var(--accent); color: var(--white);
+    font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 14px 32px; border-radius: 4px;
+    text-decoration: none; transition: background 0.15s;
+    box-shadow: 0 4px 20px rgba(196,136,58,0.4);
+  }
+  .btn-primary:hover { background: var(--accent-lt); }
+  .btn-secondary {
+    font-family: 'Cinzel', serif;
+    background: transparent; color: rgba(255,255,255,0.85);
+    font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 14px 32px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.25);
+    text-decoration: none; transition: all 0.15s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+  /* ── TAGLINE STRIP ── */
+  .tagline-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--border-lt);
+    padding: 16px 40px;
+    display: flex; justify-content: center; gap: 52px; flex-wrap: wrap;
+  }
+  .tagline-item {
+    display: flex; align-items: center; gap: 9px;
+    font-family: 'Cinzel', serif;
+    font-size: 9px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .tagline-item span { font-size: 14px; }
+
+  /* ── MAPS SECTION ── */
+  .section {
+    max-width: 1200px; margin: 0 auto;
+    padding: 72px 40px 88px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 36px;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px; font-weight: 500; color: var(--ink);
+    white-space: nowrap; letter-spacing: 0.5px;
+  }
+  .section-header-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+  .section-header span {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .maps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  /* ── MAP CARD ── */
+  .map-card {
+    background: var(--white);
+    border: 1px solid var(--border-lt);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .map-card:hover {
+    box-shadow: 0 16px 48px rgba(30,58,74,0.14);
+    transform: translateY(-3px);
+  }
+  .map-thumb {
+    position: relative; height: 220px;
+    background: var(--parch-dark); overflow: hidden;
+    border-bottom: 1px solid var(--border-lt);
+  }
+  .map-thumb iframe {
+    border: 0; width: 1500px; height: 900px;
+    transform: scale(0.245); transform-origin: top left;
+    pointer-events: none;
+  }
+  .map-thumb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(248,244,238,0.08) 100%);
+  }
+  .map-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 8px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 4px 10px;
+    border-radius: 3px; background: var(--accent); color: var(--white);
+  }
+
+  .map-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+  .map-location {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+  .map-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 500; color: var(--ink);
+    line-height: 1.15; margin-bottom: 8px;
+  }
+  .map-body p {
+    font-size: 13.5px; color: var(--muted); line-height: 1.7;
+    flex: 1; margin-bottom: 18px;
+  }
+  .map-actions { display: flex; gap: 8px; }
+  .map-actions a {
+    flex: 1; text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 9px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 14px; border-radius: 4px;
+    text-decoration: none; transition: all 0.15s;
+  }
+  .btn-map-primary {
+    background: var(--frame); color: var(--white);
+  }
+  .btn-map-primary:hover { background: var(--frame-deep); }
+  .btn-map-secondary {
+    background: var(--parch); color: var(--frame);
+    border: 1px solid var(--border);
+  }
+  .btn-map-secondary:hover { background: var(--parch-dark); }
+
+  /* ── DIVIDER ── */
+  hr {
+    border: none;
+    max-width: 1200px; margin: 0 auto;
+    border-top: 1px solid var(--border-lt);
+  }
+
+  /* ── PRICING ── */
+  .pricing-section {
+    background: var(--parch-dark);
+    padding: 80px 48px 88px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .pricing-header { text-align: center; margin-bottom: 52px; }
+  .pricing-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--frame);
+    margin-bottom: 12px;
+  }
+  .pricing-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 500; color: var(--ink);
+    margin-bottom: 12px; line-height: 1.2;
+  }
+  .pricing-sub {
+    font-size: 15px; color: var(--muted); max-width: 520px;
+    margin: 0 auto; line-height: 1.6;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .pricing-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px 32px 32px;
+    display: flex; flex-direction: column;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .pricing-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+    transform: translateY(-3px);
+  }
+  .pricing-card-featured {
+    border-color: var(--frame);
+    box-shadow: 0 8px 32px rgba(44,110,122,0.15);
+  }
+  .pricing-card-featured:hover {
+    box-shadow: 0 16px 48px rgba(44,110,122,0.22);
+  }
+  .pricing-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--frame); color: var(--white);
+    font-family: 'Cinzel', serif; font-size: 9px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pricing-tier {
+    font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--frame); margin-bottom: 14px;
+  }
+  .pricing-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 600; color: var(--ink);
+    line-height: 1; margin-bottom: 14px;
+  }
+  .pricing-price span {
+    font-size: 18px; font-weight: 400; color: var(--muted);
+  }
+  .pricing-desc {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+    margin-bottom: 24px; border-bottom: 1px solid var(--border-lt);
+    padding-bottom: 24px;
+  }
+  .pricing-features {
+    list-style: none; flex: 1;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 28px;
+  }
+  .pricing-features li {
+    font-size: 13px; color: var(--ink); line-height: 1.4;
+  }
+  .pricing-features li.muted { color: var(--muted); }
+  .pricing-btn {
+    display: block; text-align: center;
+    font-family: 'Cinzel', serif; font-size: 10px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 13px 24px; border-radius: 5px;
+    text-decoration: none; transition: all 0.15s;
+    cursor: pointer;
+  }
+  .pricing-btn-primary {
+    background: var(--frame); color: var(--white); border: 1.5px solid var(--frame);
+  }
+  .pricing-btn-primary:hover { background: var(--frame-deep); border-color: var(--frame-deep); }
+  .pricing-btn-outline {
+    background: transparent; color: var(--frame); border: 1.5px solid var(--frame);
+  }
+  .pricing-btn-outline:hover { background: var(--frame); color: var(--white); }
+  @media (max-width: 860px) {
+    .pricing-section { padding: 60px 20px 72px; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--frame);
+    padding: 48px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(196,136,58,0.2);
+  }
+  footer .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 16px; font-weight: 600; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--white);
+    display: block; margin-bottom: 12px;
+  }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
+  footer a { color: var(--accent-lt); text-decoration: none; }
+  footer a:hover { color: var(--white); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 88px 24px 80px; }
+    .section { padding: 56px 20px 64px; }
+    .maps-grid { grid-template-columns: 1fr; }
+    .tagline-strip { gap: 20px; padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">Leisurely<span> Maps</span></a>
+  <div class="nav-links">
+    <a href="#maps">Maps</a>
+    <a href="pricing.html">Pricing</a>
+    <button class="btn-contact" onclick="document.getElementById('contactModal').classList.add('open')">Contact</button>
+  </div>
+</nav>
+
+<!-- Contact Modal -->
+<div class="modal-backdrop" id="contactModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('contactModal').classList.remove('open')">✕</button>
+    <h2>Get in Touch</h2>
+    <p class="modal-sub">We'd love to hear from you.</p>
+    <div class="modal-row">
+      <div class="modal-icon">📞</div>
+      <a href="tel:+17049426638">(704) 942-6638</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div class="hero-eyebrow">Curated Neighborhood Guides</div>
+    <h1>Discover your city,<br><em>beautifully.</em></h1>
+    <p>Handcrafted neighborhood guides with interactive maps and print-ready editions — the best local spots, thoughtfully curated.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#maps">Browse Maps</a>
+      <a class="btn-secondary" href="map.html?region=south-end">Try Interactive Map</a>
+    </div>
+  </div>
+</div>
+
+<!-- Tagline strip -->
+<div class="tagline-strip">
+  <div class="tagline-item"><span>🗺</span> Interactive & print-ready</div>
+  <div class="tagline-item"><span>📍</span> Locally curated spots</div>
+  <div class="tagline-item"><span>✨</span> New neighborhoods added regularly</div>
+</div>
+
+
+<div class="section" id="maps">
+  <div class="section-header">
+    <h2>Charlotte, NC</h2>
+    <div class="section-header-line"></div>
+    <span>South Charlotte</span>
+  </div>
+  <div class="maps-grid">
+
+    <!-- South End -->
+    <div class="map-card">
+      <div class="map-thumb">
+        <span class="map-badge">New</span>
+        <iframe src="map.html?region=south-end" loading="lazy"></iframe>
+        <div class="map-thumb-overlay"></div>
+      </div>
+      <div class="map-body">
+        <div class="map-location">South End · Charlotte, NC</div>
+        <h3>South End</h3>
+        <p>Craft breweries, the Rail Trail, plant-based dining, live music, and warehouse arts — 26 curated spots in Charlotte's most vibrant neighborhood.</p>
+        <div class="map-actions">
+          <a class="btn-map-primary" href="south-end-illustrated.html">Illustrated map →</a>
+          <a class="btn-map-secondary" href="map.html?region=south-end">Street map</a>
+          <a class="btn-map-secondary" href="print.html?region=south-end">Print Map</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ballantyne -->
+    <div class="map-card">
+      <div class="map-thumb">
+        <span class="map-badge">New</span>
+        <iframe src="map.html?region=ballantyne" loading="lazy"></iframe>
+        <div class="map-thumb-overlay"></div>
+      </div>
+      <div class="map-body">
+        <div class="map-location">Ballantyne · Charlotte, NC</div>
+        <h3>Ballantyne</h3>
+        <p>Dining, coffee, parks, pilates studios, the Kimpton Hotel, and more — 22 curated spots in Ballantyne.</p>
+        <div class="map-actions">
+          <a class="btn-map-primary" href="map.html?region=ballantyne">Interactive →</a>
+          <a class="btn-map-secondary" href="print.html?region=ballantyne">Print Map</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blakeney & Waverly -->
+    <div class="map-card">
+      <div class="map-thumb">
+        <span class="map-badge">New</span>
+        <iframe src="map.html?region=blakeney-waverly" loading="lazy"></iframe>
+        <div class="map-thumb-overlay"></div>
+      </div>
+      <div class="map-body">
+        <div class="map-location">Blakeney &amp; Waverly · Charlotte, NC</div>
+        <h3>Blakeney &amp; Waverly</h3>
+        <p>The best of Blakeney, Rea Farms, and Waverly — steakhouses, sushi, coffee, wellness studios, and greenways.</p>
+        <div class="map-actions">
+          <a class="btn-map-primary" href="map.html?region=blakeney-waverly">Interactive →</a>
+          <a class="btn-map-secondary" href="print.html?region=blakeney-waverly">Print Map</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Matthews -->
+    <div class="map-card">
+      <div class="map-thumb">
+        <span class="map-badge">New</span>
+        <iframe src="map.html?region=matthews" loading="lazy"></iframe>
+        <div class="map-thumb-overlay"></div>
+      </div>
+      <div class="map-body">
+        <div class="map-location">Matthews · Mecklenburg County, NC</div>
+        <h3>Matthews</h3>
+        <p>Historic downtown, craft breweries, the Four Mile Creek Greenway, farmers market, and charming local shops — 23 curated spots in Matthews.</p>
+        <div class="map-actions">
+          <a class="btn-map-primary" href="map.html?region=matthews">Interactive →</a>
+          <a class="btn-map-secondary" href="print.html?region=matthews">Print Map</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- NoDa -->
+    <div class="map-card">
+      <div class="map-thumb">
+        <span class="map-badge">New</span>
+        <iframe src="map.html?region=noda" loading="lazy"></iframe>
+        <div class="map-thumb-overlay"></div>
+      </div>
+      <div class="map-body">
+        <div class="map-location">NoDa · Charlotte, NC</div>
+        <h3>NoDa</h3>
+        <p>Charlotte's arts and music heartbeat — craft breweries, legendary live music venues, indie coffee, galleries, and creative spaces in the North Davidson Arts District.</p>
+        <div class="map-actions">
+          <a class="btn-map-primary" href="map.html?region=noda">Interactive →</a>
+          <a class="btn-map-secondary" href="print.html?region=noda">Print Map</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr>
+
+<div class="section" id="fort-mill">
+  <div class="section-header">
+    <h2>Fort Mill, SC</h2>
+    <div class="section-header-line"></div>
+    <span>York County</span>
+  </div>
+  <div class="maps-grid">
+
+    <!-- Fort Mill -->
+    <div class="map-card">
+      <div class="map-thumb">
+        <span class="map-badge">New</span>
+        <iframe src="map.html?region=fort-mill" loading="lazy"></iframe>
+        <div class="map-thumb-overlay"></div>
+      </div>
+      <div class="map-body">
+        <div class="map-location">Fort Mill · York County, SC</div>
+        <h3>Fort Mill</h3>
+        <p>Kingsley dining, Baxter Village gems, downtown coffee, Anne Springs Close Greenway, and more — 21 curated spots in Fort Mill.</p>
+        <div class="map-actions">
+          <a class="btn-map-primary" href="map.html?region=fort-mill">Interactive →</a>
+          <a class="btn-map-secondary" href="print.html?region=fort-mill">Print Map</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr>
+
+<div class="section" id="waxhaw">
+  <div class="section-header">
+    <h2>Waxhaw, NC</h2>
+    <div class="section-header-line"></div>
+    <span>Union County</span>
+  </div>
+  <div class="maps-grid">
+
+    <!-- Waxhaw -->
+    <div class="map-card">
+      <div class="map-thumb">
+        <span class="map-badge">New</span>
+        <iframe src="map.html?region=waxhaw" loading="lazy"></iframe>
+        <div class="map-thumb-overlay"></div>
+      </div>
+      <div class="map-body">
+        <div class="map-location">Waxhaw · Union County, NC</div>
+        <h3>Waxhaw</h3>
+        <p>The 1888 footbridge, Main Street antiques, trainside taverns, coffee and cannoli, and lakeside trails — 27 curated spots in Waxhaw.</p>
+        <div class="map-actions">
+          <a class="btn-map-primary" href="map.html?region=waxhaw">Interactive →</a>
+          <a class="btn-map-secondary" href="print.html?region=waxhaw">Print Map</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">Leisurely Maps</span>
+  <p>© 2026 Leisurely Maps · <a href="https://leisurelymaps.com">leisurelymaps.com</a></p>
+</footer>
+
+</body>
+</html>
