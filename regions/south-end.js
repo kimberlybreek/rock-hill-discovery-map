@@ -2,12 +2,12 @@ window.REGION = {
   id: 'south-end',
   name: 'South End',
   sub: '· CHARLOTTE · NORTH CAROLINA · 2026 EDITION ·',
-  credit: '© South End Map · 2026 · leisurelymaps.com',
+  credit: '© South End Map · 2027 · leisurelymaps.com',
   interactiveCredit: 'Click any marker · Pan &amp; zoom to explore · leisurelymaps.com',
-  center: [35.212, -80.860],
-  zoom: 16, tileUrl: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', tileAttrib: '© OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France',
+  center: [35.2142, -80.8607],
+  smartLabels: true, printLabels: true, zoom: 16, tileUrl: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', tileAttrib: '© OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France',
   printZoom: 15.5,
-  printCenter: [35.208, -80.860],
+  printCenter: [35.2142, -80.8607],
 
   palette: {
     '--ink':          '#0E1E2A',
@@ -48,7 +48,7 @@ window.REGION = {
       desc:'One of Charlotte\'s most beloved craft breweries — award-winning ales and lagers poured in a lively taproom with a sprawling patio. The Falcon is a must-try.',
       meta:'2900 Griffith St · South End · triplebrewing.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/0b/82/df/triple-c-brewing-co-charlotte.jpg?w=900&h=500&s=1',
-      price:'$$', tags:['outdoor','dogs','local'] },
+      tags:['outdoor','dogs','local'] },
 
     { lat:35.2195, lon:-80.8562, n:2, cat:'family',
       name:'Puttery',
@@ -56,7 +56,7 @@ window.REGION = {
       desc:'South End\'s most fun night out — play themed 9-hole indoor mini golf courses as many times as you like, paired with craft cocktails, chef-inspired shareables, and weekend brunch. Walk-ins welcome.',
       meta:'210 Rampart St · South End · puttery.com',
       img:'https://www.puttery.com/wp-content/uploads/2022/10/conservatory-2.jpg',
-      price:'$$', tags:['date','family','livemusic'] },
+      tags:['date','family','livemusic'] },
 
     { lat:35.2183, lon:-80.8617, n:3, cat:'coffee',
       name:'Wooden Robot Brewery',
@@ -64,7 +64,7 @@ window.REGION = {
       desc:'Creative small-batch brewery known for inventive, approachable ales and a cozy taproom vibe right off the Rail Trail. Perfect pre- or post-walk pint stop.',
       meta:'1440 S Tryon St · South End · woodenrobotbrewery.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/c6/43/89/img-20170630-183142-585.jpg?w=700&h=400&s=1',
-      price:'$$', tags:['local'] },
+      tags:['local'] },
 
     { lat:35.2082, lon:-80.8591, n:4, cat:'coffee',
       name:'Protagonist Brewing',
@@ -72,7 +72,7 @@ window.REGION = {
       desc:'A neighborhood gem focused on approachable, well-crafted lagers and IPAs in a warm, intimate taproom. Great for a quiet pint without the crowds.',
       meta:'1715 South Blvd · South End · protagonistbrewing.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/23/46/15/14/16-pepperoni-small.jpg?w=900&h=500&s=1',
-      price:'$$', tags:['local'] },
+      tags:['local'] },
 
     { lat:35.2187, lon:-80.8608, n:5, cat:'coffee',
       name:'Suffolk Punch',
@@ -80,7 +80,7 @@ window.REGION = {
       desc:'South End\'s most versatile spot — exceptional specialty coffee and pastries in the morning, then seamlessly transitions to craft cocktails and small plates by evening.',
       meta:'1508 S Tryon St · South End · suffolkpunchclt.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/a6/06/6d/outdoor-seating.jpg?w=900&h=500&s=1',
-      price:'$$', tags:['date','outdoor','local'] },
+      tags:['date','outdoor','local'] },
 
     /* ── EAT & DRINK ── */
     { lat:35.1993, lon:-80.8620, n:6, cat:'food',
@@ -90,7 +90,7 @@ window.REGION = {
       meta:'2511 South Blvd · South End · Hours vary · macsspeedshop.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/04/5f/ca/beer-bikes-bbq.jpg?w=900&h=500&s=1',
       bgPosition:'center 60%',
-      price:'$$', tags:['livemusic','outdoor','local'] },
+      tags:['livemusic','outdoor','local'] },
 
     { lat:35.2155, lon:-80.8593, n:7, cat:'food',
       name:'Seoul Food Meat Co',
@@ -98,7 +98,7 @@ window.REGION = {
       desc:'Charlotte\'s beloved Korean-fusion spot — now serving sizzling bulgogi burgers on house-made milkbread toast, Korean wings, tacos, and patty melts. Bold flavors, great vibe.',
       meta:'1400 S Church St · South End · Hours vary · seoulfoodmeatcoclt.com',
       img:'https://images.squarespace-cdn.com/content/v1/5e39e3b09dbf2e41c9a8d0e3/97652d9e-f8d5-4178-ae4c-05ec2d33855d/PXL_20250904_173006261.LONG_EXPOSURE-01.COVER.jpg',
-      price:'$$', tags:['local'] },
+      tags:['local'] },
 
     { lat:35.2132, lon:-80.8600, n:8, cat:'food',
       name:'The Goodyear House',
@@ -106,7 +106,7 @@ window.REGION = {
       desc:'Set in a beautifully converted warehouse, The Goodyear House serves elevated American brasserie fare — killer brunch, seasonal cocktails, and a stunning interior.',
       meta:'2015 Hawkins St · South End · Hours vary · thegoodyearhouse.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/27/10/29/67/the-goodyear-house.jpg?w=900&h=500&s=1',
-      price:'$$$', tags:['date','brunch','local'] },
+      tags:['date','brunch','local'] },
 
     { lat:35.2203, lon:-80.8607, n:9, cat:'food',
       name:'Fern, Flavors from the Garden',
@@ -114,7 +114,7 @@ window.REGION = {
       desc:'One of Charlotte\'s most celebrated plant-based restaurants — imaginative, seasonally driven dishes that impress even dedicated carnivores. A South End standout.',
       meta:'1415 S Tryon St · South End · Hours vary · eatfern.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/93/19/33/from-left-to-right-bao.jpg?w=900&h=500&s=1',
-      price:'$$$', tags:['date','local'] },
+      tags:['date','local'] },
 
     { lat:35.2048, lon:-80.8608, n:10, cat:'food',
       name:"Lulu's Maryland Style Chicken",
@@ -122,7 +122,7 @@ window.REGION = {
       desc:'A South End cult favorite — crispy Maryland-style fried chicken dusted in Old Bay, served with house sauces in a cheerful, no-fuss spot. Always a line for good reason.',
       meta:'1717 South Blvd · South End · Hours vary · luluschicken.com',
       img:'https://lh3.googleusercontent.com/p/AF1QipMtoaYcYo0MSUJiLHK0QQR-kCghp0w0IlsuT2Y8=w900-h500-p-no-v0',
-      price:'$', tags:['local'] },
+      tags:['local'] },
 
     { lat:35.2145, lon:-80.8610, n:11, cat:'coffee',
       name:'ROOTS Cafe',
@@ -130,7 +130,7 @@ window.REGION = {
       desc:'The quintessential South End neighborhood café — breakfast and brunch all day with fresh, locally sourced ingredients, Enderly Coffee espresso, and a cozy plant-filled space. Order at the counter and stay a while.',
       meta:'2135 Southend Dr · South End · rootscafesouthend.com',
       img:'https://images.squarespace-cdn.com/content/v1/589b39c5bebafb6528343d57/1626543818544-XENFWUFQHO2KAMPT1O9B/image-asset.jpeg', bgSize:'80%', bgPosition:'center 70%',
-      price:'$', tags:['brunch','outdoor','dogs','local'] },
+      tags:['brunch','outdoor','dogs','local'] },
 
     /* ── COFFEE ── */
     { lat:35.2209, lon:-80.8603, n:12, cat:'coffee',
@@ -139,7 +139,7 @@ window.REGION = {
       desc:'Charlotte\'s homegrown specialty coffee brand — beautifully crafted lattes, exceptional pour-overs, and a warm, welcoming café atmosphere perfect for working or catching up.',
       meta:'1427 S Tryon St · South End · notjustcoffee.com',
       img:'https://img.ctykit.com/cdn/nc-charlotte-south-end/images/tr:w-1800/225732914_373091704212397_8433839562704475303_n.jpg',
-      price:'$', tags:['local'] },
+      tags:['local'] },
 
     { lat:35.2195, lon:-80.8614, n:13, cat:'coffee',
       name:'Undercurrent Coffee',
@@ -147,7 +147,7 @@ window.REGION = {
       desc:'A beautifully minimalist specialty coffee bar committed to sourcing and brewing exceptional single-origin coffees. One of Charlotte\'s most thoughtful coffee experiences.',
       meta:'1523 Elizabeth Ave · South End · undercurrentcoffee.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/fb/88/b8/photo0jpg.jpg?w=900&h=500&s=1',
-      price:'$', tags:['local'] },
+      tags:['local'] },
 
     /* ── OUTDOORS ── */
     { lat:35.2128, lon:-80.8572, n:14, cat:'outdoor',
@@ -163,11 +163,11 @@ window.REGION = {
       short:'Urban trail · creekside · serene',
       desc:'A peaceful creekside urban trail weaving through South End — ideal for a morning run or bike ride away from the bustle. Connects to a broader greenway network across Charlotte.',
       meta:'S Tryon St trailhead · South End · charlottenc.gov',
-      img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/c1/53/88/little-sugar-creek-greenway.jpg?w=900&h=500&s=1',
+      img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Little_Sugar_Creek_Greenway_Urban_District_Section_bridge_over_Little_Sugar_Creek_Early_March_2025.jpg/960px-Little_Sugar_Creek_Greenway_Urban_District_Section_bridge_over_Little_Sugar_Creek_Early_March_2025.jpg',
       tags:['scenic','dogs'] },
 
     /* ── ARTS & WELLNESS ── */
-    { lat:35.2135, lon:-80.8598, n:16, cat:'arts',
+    { lat:35.1913, lon:-80.8442, n:28, cat:'outdoor', name:'Freedom Park', short:'98-acre park · 7-acre lake · trails · playgrounds', desc:'A beloved 98-acre park between Dilworth and Myers Park, centered on a 7-acre lake with a fountain. Stroll the lakeside paths, picnic under the trees, or hop on the Little Sugar Creek Greenway that runs right through it.', meta:'1900 East Blvd · Dilworth · Mecklenburg County Parks', img:'https://upload.wikimedia.org/wikipedia/commons/0/0a/Freedom_Park%2C_Charlotte_-_panoramio.jpg', tags:['scenic','dogs'] },    { lat:35.2111, lon:-80.8604, n:29, cat:'outdoor', name:'Confetti Hearts Wall', short:'Iconic mural · photo spot · Evelyn Henson', desc:'One of Charlotte\'s most photographed murals: a 40-foot wall of colorful confetti hearts by artist Evelyn Henson, tucked in the alley by Jeni\'s Splendid Ice Creams in the Design District. Grab a scoop and snap a photo.', meta:'1920 Camden Rd · South End · evelynhenson.com', img:'https://cdn.shopify.com/s/files/1/0284/1844/files/IMG_0708_1_2048x2048.JPG?v=1543874144', tags:['local','family'] },    { lat:35.2135, lon:-80.8598, n:16, cat:'arts',
       name:'Goodyear Arts',
       short:'Artist collective · gallery · events',
       desc:'A thriving creative collective housed in a former warehouse — rotating gallery exhibitions, live performances, and studio residencies showcasing Charlotte\'s most exciting emerging artists.',
@@ -175,12 +175,7 @@ window.REGION = {
       img:'https://goodyeararts.com/wp-content/uploads/2025/06/JULY_AUGUST_INSTALL-26-1-1024x683.jpg',
       tags:['local'] },
 
-    { lat:35.2175, lon:-80.8597, n:17, cat:'arts',
-      name:'CorePower Yoga South End',
-      short:'Hot yoga · sculpt · all levels',
-      desc:'Nationally loved hot yoga and sculpt classes in a sleek South End studio. Whether you\'re a first-timer or daily practitioner, CorePower brings great energy and consistency.',
-      meta:'1500 S Tryon St · South End · corepoweryoga.com',
-      img:'https://www.honolulumagazine.com/wp-content/uploads/data-import/ed1435dc/corepower-yoga-ward-honolulu-class-exercise.jpg' },
+    { lat:35.2094, lon:-80.8678, n:17, cat:'arts', name:'Inner Peaks Climbing', short:'Indoor rock climbing · bouldering · all levels', desc:'South End indoor climbing gym with towering walls, a big bouldering area, top-rope and lead routes, plus yoga and a fitness center. Day passes and gear rentals make it easy to try for the first time.', meta:'2220 S Tryon St · South End · innerpeaks.com', img:'https://d2j8c2rj2f9b78.cloudfront.net/uploads/poster-images/inner-peaks-southend.jpg' },
 
     { lat:35.2220, lon:-80.8570, n:18, cat:'coffee',
       name:'Hi-Wire Brewing South End',
@@ -188,14 +183,7 @@ window.REGION = {
       desc:'Asheville-born Hi-Wire brings its celebrated lineup of lagers, IPAs, and seasonal ales to a lively South End taproom — bright space, friendly crowd, and consistently great beer.',
       meta:'1737 Camden Rd · South End · hiwirebrewing.com',
       img:'https://hiwirebrewing.com/wp-content/uploads/2025/07/CharlotteTaproom_Javi_20231013_7106-1030x1030.jpg',
-      price:'$$', tags:['outdoor','local'] },
-
-    { lat:35.2170, lon:-80.8610, n:19, cat:'arts',
-      name:'CycleBar South End',
-      short:'Indoor cycling · high-energy · music',
-      desc:'Premium indoor cycling studio with performance tracking, energetic instructors, and a party-like atmosphere. One of South End\'s most popular fitness studios.',
-      meta:'1432 S Tryon St · South End · cyclebar.com',
-      img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/10/9c/0f/patio.jpg?w=900&h=500&s=1' },
+      tags:['outdoor','local'] },
 
     { lat:35.2145, lon:-80.8615, n:20, cat:'outdoor',
       name:'South End Farmers Market',
@@ -212,14 +200,9 @@ window.REGION = {
       desc:'Set in an 1890s trolley maintenance barn, this stunning two-story brewery and food hall pours locally crafted beers and infused spirits alongside three distinct food stalls — with a rooftop patio overlooking the Charlotte skyline.',
       meta:'2104 South Blvd · Atherton Mill · trolleybarn.legionbrewing.com',
       img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/4f/d3/11/bar-and-bartender.jpg?w=900&h=500&s=1',
-      price:'$$', tags:['date','scenic','local'] },
+      tags:['date','scenic','local'] },
 
-    { lat:35.2132, lon:-80.8612, n:22, cat:'arts',
-      name:'west elm',
-      short:'Modern home design · furniture · décor',
-      desc:'West Elm\'s stunning 11,000 sq ft flagship at Atherton Mill — beautifully curated modern furniture, home décor, and accessories, plus free in-store interior design services from their Design Crew.',
-      meta:'2140 South Blvd · Atherton Mill · westelm.com',
-      img:'https://img.ctykit.com/cdn/nc-charlotte-south-end/images/tr:w-1800/101055144_1332726980254950_2684389438516990661_n.jpg' },
+    { lat:35.2407, lon:-80.8144, n:22, cat:'arts', name:'Splatter Charlotte', short:'Splatter painting · date night · group fun', desc:'A one-hour DIY splatter painting studio where you grab paint, tools and a 30 x 40 canvas and let loose. No art experience needed, just a messy, joyful date night or group outing. Reservations required.', meta:'2315 N Davidson St · Optimist Park · splattercharlotte.com', img:'https://d2j8c2rj2f9b78.cloudfront.net/uploads/poster-images/2023-02-02_13-35-02.jpg' },
 
     { lat:35.2142, lon:-80.8618, n:23, cat:'arts',
       name:'Savory Spice Shop',
@@ -245,7 +228,7 @@ window.REGION = {
       img:'https://lilbelle.com/cdn/shop/files/lilbelle_logo_2_810b3a41-a47f-412c-be55-6943e62e33e2.jpg', logoOnly:true, logoScale:'75%',
       tags:['local'] },
 
-    { lat:35.2108, lon:-80.8598, n:26, cat:'arts',
+    { lat:35.2171, lon:-80.8568, n:19, cat:'arts', name:'Arrichion', short:'Hot yoga · strength · Norwegian sauna · cold plunge', desc:'A hot yoga and strength studio tucked down a quiet South End side street, with a Norwegian sauna and private cold plunge tubs for contrast therapy, open to members and non-members.', meta:'125 Winona St · South End · arrichion.com', img:'https://images.squarespace-cdn.com/content/v1/5b3a944b12b13f8ad02de632/df423e72-cd6e-468d-83e4-c67d893b9a6f/IMG_0893.jpg?format=1000w', tags:['local'] },    { lat:35.2108, lon:-80.8598, n:26, cat:'arts',
       name:'Paper Skyscraper',
       short:'Indie gift shop · books · local goods · 35+ years',
       desc:'A beloved Charlotte institution for over 35 years — quirky gifts, books, stationery, home goods, and locally made products that perfectly capture the spirit of the city.',
@@ -293,7 +276,7 @@ window.REGION = {
       { head: '🍽 Eat &amp; Drink', cls: 'eat', nums: [6, 7, 8, 9, 10] },
     ],
     mapBelow: [
-      { head: '🌿 Outdoors', cls: 'do', nums: [14, 15] },
+      { head: '🌿 Outdoors', cls: 'do', nums: [14, 15, 28, 29] },
     ],
     bottom: [
       { head: '🍺 Brew &amp; Bar', cls: 'coffee', nums: [1, 2, 3, 4, 5] },
